@@ -13,3 +13,5 @@ const methods = [
     }
 ];
 ```
+
+Please make sure to call `base.OnModelCreating(modelBuilder)` inside your own `OnModelCreating(ModelBuilder modelBuilder)`.
