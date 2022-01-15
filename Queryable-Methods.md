@@ -16,6 +16,7 @@ const options = {
    };
 
 const results = await (await fetch("/api/entity/methods/Namespace.Post", {
+      method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(methods) })).json();
 ```
