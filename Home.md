@@ -1,6 +1,8 @@
 # Entity Access Control for Entity Framework Core
 
-Entity Access Control framework over Entity Framework Core with Audit and Typed Events
+Entity Access Control is feature rich powerful alternative to GraphQL and OData. Entity Framework Core's features provide various ways to query database and create easy to read projections. We wanted clients such as browser or mobile phone apps to directly invoke these features without compromising security.
+
+So Entity Access Control introduces set of Events and ACL Rules which allow you to control information sent to client. Just like how firewalls allow you to control your network traffic.
 
 ## Features
 1. Lambda Expressions for Global Filters
