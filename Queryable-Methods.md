@@ -2,14 +2,18 @@ Entity Access Control allows exposing `IQueryable` to client and clients can cal
 
 # Where
 ```javascript
-const methods = [
-   ["where", "x => x.PostID > @0", id],
-   ["orderByDescending", "x => x.DateCreated"]
-   ["select", `x => new { 
+const options = {
+   start: 0,
+   size: 20,
+   methods: [
+      ["where", "x => x.PostID > @0", id],
+      ["orderByDescending", "x => x.DateCreated"]
+      ["select", `x => new { 
            x.PostType,
            x.Title,
            x.PostID
-       }`];
+       }`]
+   };
 
 const results = await (await fetch("/api/entity/methods/Namespace.Post", {
       headers: { "content-type": "application/json" },
