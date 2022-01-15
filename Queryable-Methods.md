@@ -13,12 +13,12 @@ const options = {
            x.Title,
            x.PostID
        }`]
-   };
+};
 
 const results = await (await fetch("/api/entity/methods/Namespace.Post", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(methods) })).json();
+      body: JSON.stringify(options) })).json();
 ```
 
 Basically each method is just an array with first string parameter stating method to execute, lambda expression with `@%` parameter placeholder followed by parameters to be replaced in the lambda expression at execution time.
