@@ -2,7 +2,7 @@ Entity Access Control allows exposing `IQueryable` to client and clients can cal
 
 # Where
 ```javascript
-const options = {
+const body = {
    start: 0,
    size: 20,
    methods: [
@@ -18,7 +18,7 @@ const options = {
 const results = await (await fetch("/api/entity/methods/Namespace.Post", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(options) })).json();
+      body: JSON.stringify(body) })).json();
 ```
 
 Basically each method is just an array with first string parameter stating method to execute, lambda expression with `@%` parameter placeholder followed by parameters to be replaced in the lambda expression at execution time.
