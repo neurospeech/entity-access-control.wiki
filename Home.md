@@ -58,8 +58,6 @@ public class SecureRepository: BaseSecureRepository<AppDbContext, IUserInfo> {
 
 public class AppDbContext: BaseDbContext<AppDbContext> {
 
-    private readonly IUserInfo User;
-
     public AppDbContext(
         DbContextOptions<AppDbContext> options,
         AppEvents events,
@@ -67,7 +65,6 @@ public class AppDbContext: BaseDbContext<AppDbContext> {
     )
         : base(options, events, services)
     {
-        this.User = user;
     }
 }
 
@@ -76,19 +73,19 @@ public class AppEvents: DbContextEvents<AppDbContext> {
 
     public class ProjectEvents: DbEntityEvents<Project> {
 
-         private readonly AppDbContext db;
-         public ProjectEvents(AppDbContext db) {
-             this.db = db;
+         private readonly IUserInfo user;
+         public ProjectEvents(IUserInfo user) {
+             this.user = user;
          }
  
          public override Task Inserting(Project entity) {
             // while inserting
             // we want to associate AccountID to currently logged in user id if it is not admin..
-            if(db.User.IsAdmin) {
+            if(user.IsAdmin) {
                 if (entity.AccountID == 0)
-                    entity.AccountID = db.User.AccountID;
+                    entity.AccountID = user.AccountID;
             } else {
-                entity.AccountID = db.User.AccountID;
+                entity.AccountID = user.AccountID;
             }
          }
 
