@@ -100,3 +100,19 @@ public class AppEvents: DbContextEvents<AppDbContext> {
 }
 
 ```
+
+### Setup Controller
+
+```c#
+
+   [Route("api/entity")]
+   public class EntityController: BaseEntityController<SecureRepository> {
+
+       public EntityController(SecureRepository db): base(db) {
+       }
+  
+   }
+
+``` 
+
+This will expose the endpoint to access all entities. To enforce authentication, you can create rules in `SecurityRules` class. You can throw an exception if user is not logged in or does not have sufficient permissions.
