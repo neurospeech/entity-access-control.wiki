@@ -71,6 +71,13 @@ public class AppDbContext: BaseDbContext<AppDbContext> {
 [DIRegister(ServiceLifetime.Singleton)]
 public class AppEvents: DbContextEvents<AppDbContext> {
 
+    public AppEvents() {
+
+        Register<ProjectEvents>();
+        Register<EmailEvents>();
+
+    }
+
     public class ProjectEvents: DbEntityEvents<Project> {
 
          private readonly IUserInfo user;
@@ -91,10 +98,25 @@ public class AppEvents: DbContextEvents<AppDbContext> {
 
     }
 
-    public AppEvents() {
+    public class EmailEvents: DbEntityEvents<Email> {
+         private readonly AppDbContext db;
+         private readonly IEmailService emailService
+         public EmailEvents(AppDbContext db, IEmailService emailService) {
+             this.db = db;
+             this.emailService = emailService;
+         }
 
-        Register<ProjectEvents>();
-
+         public async Task InsertedAsync(Email email) {
+             var msg = new MimeMessage();
+             .. set properties ..
+             try {
+                await emailService.SendAsync(msg);
+             } catch (Exception ex) {
+                email.Error = ex.ToString();
+             }
+             email.DateSend = DateTime.UtcNow;
+             await db.SaveChangesWithoutEvents();
+         }
     }
 
 }
