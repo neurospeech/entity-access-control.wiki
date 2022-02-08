@@ -16,76 +16,43 @@ So Entity Access Control introduces set of Events and ACL Rules which allow you 
 ```c#
 
 [DIRegister(ServiceLifetime.Singleton)]
-public class SecurityRules: BaseSecurityRules<IUserInfo> {
+public class AppDbContextEvents: DbContextEvents<AppDbContext> {
 
-    public SecurityRules() {
-
-        // User can access their own projects
-        // Manager can access project created created by them or if they are set as Manager for
-        // that project
-        SetAllFilter<Project>((q, user) => {
-            if(user.IsManager) {
-                return q.Where(p => p.AccountID == user.AcccountID || p.ManagerID == user.AccountID);
-            }
-            return q.Where(p => p.AccountID == user.AccountID);
-        });
+    public AppDbContextEvents() {
+       Register<ProjectEvents>();
+       Register<EmailEvents>();
     }
 
 }
 
 /// AppDbContext is your class derived from DbContext
-/// IUserInfo is the current user logged in, you can supply your own interface
 
-[DIRegister(ServiceLifetime.Scoped)]
-public class SecureRepository: BaseSecureRepository<AppDbContext, IUserInfo> {
+public class ProjectEvents: DbEntityEvents<Project> {
 
-    public SecureRepository(
+    // You can use constructor injection
+    public ProjectEvents(
         AppDbContext db,
-        IUserInfo user,
-        SecurityRules rules)
-        : base(db, user, rules)
+        IUserInfo user)
     {
-
+        this.user = user;
+        this.db = db;
     }
 
-    public bool SecurityDisabled => user.IsAdmin;
+     public override IQueryContext<Project> Filter(IQueryContext<Project> q) {
+            if (user.IsAuthenticated) {
+                if(user.IsAdmin) {
+                    // admin can access everything
+                    return q;
+                }
+                if(user.IsManager) {
+                    return q.Where(x => x.AccountID == user.AccountID || x.ManagerID == user.AccountID);
+                }
+                return q.Where(x => x.AccountID == user.AccountID);
+            }
+            throw new EntityAccessException("Access to Project denied");
+        }
 
-}
-```
-
-### Setup Entity Events
-```c#
-
-public class AppDbContext: BaseDbContext<AppDbContext> {
-
-    public AppDbContext(
-        DbContextOptions<AppDbContext> options,
-        AppEvents events,
-        IServiceProvider services
-    )
-        : base(options, events, services)
-    {
-    }
-}
-
-[DIRegister(ServiceLifetime.Singleton)]
-public class AppEvents: DbContextEvents<AppDbContext> {
-
-    public AppEvents() {
-
-        Register<ProjectEvents>();
-        Register<EmailEvents>();
-
-    }
-
-    public class ProjectEvents: DbEntityEvents<Project> {
-
-         private readonly IUserInfo user;
-         public ProjectEvents(IUserInfo user) {
-             this.user = user;
-         }
- 
-         public override Task Inserting(Project entity) {
+        public override Task Inserting(Project entity) {
             // while inserting
             // we want to associate AccountID to currently logged in user id if it is not admin..
             if(user.IsAdmin) {
@@ -105,6 +72,20 @@ public class AppEvents: DbContextEvents<AppDbContext> {
              this.db = db;
              this.emailService = emailService;
          }
+
+         public override IQueryContext<Email> Filter(IQueryContext<Email> q) {
+            if (user.IsAuthenticated) {
+                if(user.IsAdmin) {
+                    // admin can access everything
+                    return q;
+                }
+                if(user.IsManager) {
+                    return q.Where(x => x.Project.AccountID == user.AccountID || x.Project.ManagerID == user.AccountID);
+                }
+                return q.Where(x => x.Project.AccountID == user.AccountID);
+            }
+            throw new EntityAccessException("Access to Email denied");
+        }
 
          public async Task InsertedAsync(Email email) {
              var msg = new MimeMessage();
