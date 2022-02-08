@@ -109,9 +109,9 @@ public class ProjectEvents: DbEntityEvents<Project> {
 ```c#
 
    [Route("api/entity")]
-   public class EntityController: BaseEntityController<SecureRepository> {
+   public class EntityController: BaseEntityController<AppDbContext> {
 
-       public EntityController(SecureRepository db): base(db) {
+       public EntityController(AppDbContext db): base(db) {
        }
   
    }
