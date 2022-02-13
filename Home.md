@@ -61,6 +61,7 @@ public class ProjectEvents: DbEntityEvents<Project> {
             } else {
                 entity.AccountID = user.AccountID;
             }
+            return Task.CompletedTask;
          }
 
     }
