@@ -82,7 +82,8 @@ public class ProjectEvents: DbEntityEvents<Project> {
                     return q;
                 }
                 if(user.IsManager) {
-                    return q.Where(x => x.Project.AccountID == user.AccountID || x.Project.ManagerID == user.AccountID);
+                    return q.Where(x => x.Project.AccountID == user.AccountID
+                       || x.Project.ManagerID == user.AccountID);
                 }
                 return q.Where(x => x.Project.AccountID == user.AccountID);
             }
