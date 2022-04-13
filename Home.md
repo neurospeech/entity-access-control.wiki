@@ -91,7 +91,7 @@ public class ProjectEvents: DbEntityEvents<Project> {
 
          public async Task InsertedAsync(Email email) {
              var msg = new MimeMessage();
-             .. set properties ..
+             // .. set properties ..
              try {
                 await emailService.SendAsync(msg);
              } catch (Exception ex) {
