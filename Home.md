@@ -5,11 +5,12 @@ Entity Access Control is feature rich powerful alternative to GraphQL and OData.
 So Entity Access Control introduces set of Events and ACL Rules which allow you to control information sent to client. Just like how firewalls allow you to control your network traffic.
 
 ## Features
-1. Lambda Expressions for Global Filters
+1. Conditional Lambda Expressions for Global Filters
 2. Global Filters with Navigation Properties
-3. Global Filters for Insert/Update and Delete
-4. Auditable, implement your own `IAuditContext`
-5. REST API Controller for accessing Entities with Security
+3. Global Filters for Update and Delete
+4. Asynchronous Events
+5. Auditable, implement your own `IAuditContext`
+6. REST API Controller for accessing Entities with Security
 
 ## Setup Secure Repository
 
