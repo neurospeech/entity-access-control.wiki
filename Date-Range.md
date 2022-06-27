@@ -10,9 +10,9 @@ Alternative is to create a cross join with DateRangeView(start, end, step) funct
    this.entityService.Query(Account)
        .joinDateRange(start, end, "Day")
        .select((x) => ({
-           posts: x.posts.where((p) => p.dateCreated >= x.range.startDate 
+           posts: x.entity.posts.where((p) => p.dateCreated >= x.range.startDate 
                && p.dateCreated < x.range.endDate).count(),
-           reviews: x.reviews.where((r) => r.dateCreated >= x.range.startDate 
+           reviews: x.entity.reviews.where((r) => r.dateCreated >= x.range.startDate 
                && r.dateCreated < x.range.endDate).count()
        });
 ```
