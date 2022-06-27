@@ -19,7 +19,7 @@ Alternative is to create a cross join with DateRangeView(start, end, step) funct
 
 Create DateRangeView SQL Script
 ```sql
-FUNCTION [dbo].[DateRangeView]
+CREATE FUNCTION [dbo].[DateRangeView]
 (
 	-- Add the parameters for the function here
 	@start DateTime2,
