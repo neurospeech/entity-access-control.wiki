@@ -29,7 +29,7 @@ Saving is easy, just send the entity, or entities ...
 ```typescript
 
    const body = [
-      { $type: "Namespace.Post", ... other fields... },
+      { $type: "Namespace.Post", ... other fields..., .. navigations ... , tags: [ { name: "public", value: "public" } ] },
       { $type: "Namespace.Post", ... keys... , $deleted: true // to delete entity }
    ];
    const results = await (await fetch("/api/entity/save", {
